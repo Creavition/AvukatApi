@@ -1,0 +1,101 @@
+@AvukatApi_HostAddress = http://localhost:5297
+@a# Update User Role
+PUT {{AvukatApi_HostAddress}}/api/usermanagement/updateRole
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "userId": 2,
+  "newRoleId": 3
+}
+
+###
+
+# Test: Kullanıcının kendi rolünü değiştirmeye çalışması (sadece müdür başarılı olmalı)
+PUT {{AvukatApi_HostAddress}}/api/usermanagement/updateRole
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "newRoleId": 2
+}
+
+###YOUR_JWT_TOKEN_HERE
+
+# Auth endpoints
+###
+
+# Register
+POST {{AvukatApi_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "adSoyad": "Test Müdür",
+  "email": "mudur@test.com",
+  "sifre": "Test123!",
+  "userRoleId": 6
+}
+
+###
+
+# Login
+POST {{AvukatApi_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "mudur@test.com",
+  "sifre": "Test123!"
+}
+
+###
+
+# Get Profile
+GET {{AvukatApi_HostAddress}}/api/auth/profile
+Authorization: Bearer {{authToken}}
+
+###
+
+# Get Roles
+GET {{AvukatApi_HostAddress}}/api/auth/roles
+
+###
+
+# User Management endpoints
+###
+
+# Get All Users (Müdür/Avukat yetkisi gerekli)
+GET {{AvukatApi_HostAddress}}/api/usermanagement/users
+Authorization: Bearer {{authToken}}
+
+###
+
+# Update User Role
+PUT {{AvukatApi_HostAddress}}/api/usermanagement/update-role
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "userId": 2,
+  "newRoleId": 3
+}
+
+###
+
+# Delete User (Sadece Müdür yetkisi)
+DELETE {{AvukatApi_HostAddress}}/api/usermanagement/delete-user/2
+Authorization: Bearer {{authToken}}
+
+###
+
+# Check if can update role
+GET {{AvukatApi_HostAddress}}/api/usermanagement/can-update-role/2/3
+Authorization: Bearer {{authToken}}
+
+###
+
+# Check if can delete user
+GET {{AvukatApi_HostAddress}}/api/usermanagement/can-delete-user/2
+Authorization: Bearer {{authToken}}
+
+###
